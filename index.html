@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tải TrueWork cho máy tính</title>
-<meta name="description" content="Tải TrueWork cho Windows và macOS — nhân sự, khách hàng, tin nhắn nội bộ của doanh nghiệp trên TrueAds.">
+<title>Tải OneWork cho máy tính</title>
+<meta name="description" content="Tải OneWork cho Windows và macOS — nhân sự, khách hàng, tin nhắn nội bộ của doanh nghiệp trên TrueAds.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,7 +92,7 @@
 <body>
 <div class="wrap">
   <header>
-    <a class="brand" href="./"><img src="assets/favicon.png" alt="" width="34" height="34">TrueWork</a>
+    <a class="brand" href="./"><img src="assets/favicon.png" alt="" width="34" height="34">OneWork</a>
     <a class="web" href="https://trueads.ai" rel="noopener">trueads.ai</a>
   </header>
 
@@ -100,7 +100,7 @@
     <div class="hero">
       <div>
         <span class="eyebrow" id="ver-chip">Ứng dụng cho máy tính</span>
-        <h1>TrueWork trên <span id="os-name">máy tính</span> của bạn</h1>
+        <h1>OneWork trên <span id="os-name">máy tính</span> của bạn</h1>
         <p class="lead">Nhân sự, khách hàng, tin nhắn nội bộ và công việc của công ty — nhanh, gọn, nhận thông báo ngay cả khi đóng cửa sổ. Đăng nhập bằng tài khoản trueads.ai.</p>
         <div class="cta">
           <a class="btn primary" id="dl-main" href="https://github.com/hoangnvnam/truework-desktop/releases/latest/download/TrueWork-Windows-Setup.exe">
@@ -112,7 +112,7 @@
         </div>
         <p class="meta" id="meta">Luôn là bản mới nhất · App tự báo khi có bản mới.</p>
       </div>
-      <div class="shot"><div class="tile"><img src="assets/truework-256.png" alt="Biểu tượng TrueWork" width="256" height="256"></div></div>
+      <div class="shot"><div class="tile"><img src="assets/truework-256.png" alt="Biểu tượng OneWork" width="256" height="256"></div></div>
     </div>
 
     <section aria-labelledby="install-h">
@@ -131,10 +131,10 @@
           <h3><span class="ic-mac"></span>macOS</h3>
           <ol>
             <li>Mở tệp <b>TrueWork-macOS.dmg</b> vừa tải.</li>
-            <li>Kéo biểu tượng TrueWork vào thư mục <b>Applications</b>.</li>
-            <li>Mở TrueWork từ Launchpad, đăng nhập bằng tài khoản trueads.ai.</li>
+            <li>Kéo biểu tượng OneWork vào thư mục <b>Applications</b>.</li>
+            <li>Mở OneWork từ Launchpad, đăng nhập bằng tài khoản trueads.ai.</li>
           </ol>
-          <p class="note">Lần đầu nếu macOS báo chưa xác minh nhà phát triển: vào <b>Cài đặt hệ thống › Quyền riêng tư &amp; Bảo mật</b>, bấm <b>Vẫn mở</b>. Cần máy Mac chip Apple (M1 trở lên).</p>
+          <p class="note">Lần đầu nếu macOS báo chưa xác minh nhà phát triển: vào <b>Cài đặt hệ thống › Quyền riêng tư &amp; Bảo mật</b>, bấm <b>Vẫn mở</b>. Một bản chạy cho cả máy Mac chip Apple (M1 trở lên) và chip Intel, macOS 11 trở lên.</p>
         </div>
       </div>
     </section>
@@ -146,7 +146,7 @@
   </main>
 
   <footer>
-    <span>© TrueAds · TrueWork</span>
+    <span>© TrueAds · OneWork</span>
     <a href="https://github.com/hoangnvnam/truework-desktop/releases" rel="noopener">Các bản trước</a>
   </footer>
 </div>
@@ -158,7 +158,7 @@
   const MAC = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.2zM14 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>';
   const isMac = /Mac/i.test(navigator.platform || navigator.userAgent);
   const el = (id) => document.getElementById(id);
-  const main = isMac ? { file: "TrueWork-macOS.dmg", label: "Tải cho macOS", sub: "Mac chip Apple (M1 trở lên)", icon: MAC, os: "Mac" }
+  const main = isMac ? { file: "TrueWork-macOS.dmg", label: "Tải cho macOS", sub: "Mac chip Apple và Intel · macOS 11+", icon: MAC, os: "Mac" }
                      : { file: "TrueWork-Windows-Setup.exe", label: "Tải cho Windows", sub: "Windows 10 / 11", icon: WIN, os: "Windows" };
   const alt = isMac ? { file: "TrueWork-Windows-Setup.exe", label: "Tải cho Windows", icon: WIN }
                     : { file: "TrueWork-macOS.dmg", label: "Tải cho macOS", icon: MAC };
