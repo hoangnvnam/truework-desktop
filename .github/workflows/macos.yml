@@ -1,0 +1,9 @@
+name: macOS
+on: workflow_dispatch
+permissions: {}
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers; uname -m; sysctl -n hw.ncpu; df -h / | tail -1
