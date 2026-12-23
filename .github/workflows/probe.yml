@@ -2,13 +2,12 @@ name: Thử máy
 on: workflow_dispatch
 permissions: {}
 jobs:
-  linux:
-    runs-on: ubuntu-24.04
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-26]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     steps:
-      - run: uname -a
-  mac14:
-    runs-on: macos-14
-    timeout-minutes: 5
-    steps:
-      - run: sw_vers; uname -m; df -h / | tail -1
+      - run: sw_vers; uname -m; xcodebuild -version; df -h / | tail -1
