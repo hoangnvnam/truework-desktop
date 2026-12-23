@@ -1,9 +1,55 @@
+# Dịch bản macOS trên máy GitHub (miễn phí với kho công khai). CHỈ chạy khi bấm tay.
+# Mã nguồn ở kho riêng tư, mượn bằng khoá chỉ đọc. Khoá + chứng chỉ chỉ được cấp trong lúc dịch, xong là thu hồi.
+# Nhật ký ở đây công khai -> đầu ra của trình dịch ghi vào tệp trên máy, không in ra.
 name: macOS
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit cần dịch
+        required: true
 permissions: {}
 jobs:
   build:
-    runs-on: macos-15
-    timeout-minutes: 5
+    runs-on: macos-26
+    timeout-minutes: 90
     steps:
-      - run: sw_vers; uname -m; sysctl -n hw.ncpu; df -h / | tail -1
+      - uses: actions/checkout@v7
+        with:
+          repository: hoangnvnam/truework
+          ref: ${{ inputs.sha }}
+          ssh-key: ${{ secrets.SRC_KEY }}
+          persist-credentials: false
+          sparse-checkout: apps/desktop
+      - name: Công cụ
+        run: |
+          rustup toolchain install stable --profile minimal >/dev/null 2>&1 && rustup default stable >/dev/null 2>&1
+          xcrun metal --version >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain >/dev/null
+          cargo install cargo-packager --locked >"$RUNNER_TEMP/tool.log" 2>&1 || { tail -5 "$RUNNER_TEMP/tool.log"; exit 1; }
+      - name: Dịch hai chip
+        working-directory: apps/desktop
+        run: bash packaging/macos/universal.sh >"$RUNNER_TEMP/build.log" 2>&1 || { grep -E '^error' "$RUNNER_TEMP/build.log" | head -20; exit 1; }
+      # Chỉ ký. Notarize + .dmg làm trên máy phát hành để khoá API của Apple không nằm ở kho công khai.
+      - name: Đóng gói + ký
+        working-directory: apps/desktop
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          SIGN_ID: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        run: |
+          for v in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD SIGN_ID; do [ -n "${!v}" ] || { echo "thiếu $v"; exit 1; }; done
+          perl -0pi -e 's/(\[package\.metadata\.packager\.macos\]\n)/$1signing-identity = "$ENV{SIGN_ID}"\n/' crates/app/Cargo.toml
+          cargo packager --release -p truework-desktop --formats app >"$RUNNER_TEMP/pack.log" 2>&1 || { grep -iE '^ *error|failed|invalid' "$RUNNER_TEMP/pack.log" | head -20; exit 1; }
+          APP=$(find target/packager -maxdepth 1 -name '*.app' | head -1)
+          [ -n "$APP" ] || { echo "không thấy .app"; exit 1; }
+          ARCHS=" $(lipo -archs "$APP/Contents/MacOS/truework") "
+          for a in x86_64 arm64; do case "$ARCHS" in *" $a "*) ;; *) echo "app thiếu bản $a:$ARCHS"; exit 1 ;; esac; done
+          codesign --verify --deep --strict "$APP"
+          codesign -dv "$APP" 2>&1 | grep -E 'flags|TeamIdentifier'
+          ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/app.zip"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app-macos
+          path: ${{ runner.temp }}/app.zip
+          if-no-files-found: error
+          retention-days: 1
